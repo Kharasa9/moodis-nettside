@@ -1,0 +1,94 @@
+/* Moodis – interactive playground (only used on fungerer.html, together with lekeplass.js) */
+.play {                                     /* everything in one screen: the open area takes what is left */
+  display: grid; grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  height: clamp(340px, calc(100vh - 24px), 940px); height: clamp(340px, calc(100svh - 24px), 940px);
+  margin: clamp(3rem, 8vh, 7rem) 0 0; position: relative;
+}
+@media (min-width: 701px) and (min-height: 520px) { .play { box-sizing: border-box; padding-top: 56px; } }   /* room for the menu when it is showing */
+.play[hidden] { display: none; }
+
+.play__title { text-align: center; font-size: clamp(1.5rem, 4.4vh, 2.25rem); line-height: 1.1; margin-bottom: clamp(.25rem, 1vh, .6rem); }
+.play__guide { text-align: center; max-width: 34rem; margin: 0 auto; color: var(--ink-soft); line-height: 1.4; text-wrap: balance; transition: opacity .35s ease; }
+/* guide and question share one place: the question takes over while figures are combined */
+.play__guide, .play__question { grid-area: 2 / 1; align-self: center; }
+.play.is-asking .play__guide { opacity: 0; }
+
+.play__question {
+  display: grid; place-items: center; min-height: 2.7em; margin: 0 auto; max-width: 40rem;
+  text-align: center; text-wrap: balance;
+  font-size: var(--t-lg); font-weight: 650; line-height: 1.35; color: var(--orange-btn);
+  opacity: 0; transform: translateY(6px); transition: opacity .35s ease, transform .35s ease;
+}
+.play__question.is-on { opacity: 1; transform: none; transition-duration: .7s; }
+
+/* The open space. Its height is set here; lekeplass.js fits the figures to whatever it is. */
+.play__area {
+  position: relative; isolation: isolate;
+  grid-row: 3; min-height: 0;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;             /* normal scrolling, but a double tap is ours and does not zoom */
+}
+.play__area::before {                      /* soft light on the table, like the hero */
+  content: ""; position: absolute; z-index: 0; left: 6%; right: 6%; top: 40%; height: 34%;
+  background: radial-gradient(closest-side, rgba(255, 253, 251, .75), rgba(255, 253, 251, 0));
+  pointer-events: none;
+}
+
+/* Same wood as the shelf on the homepage */
+.play__board {
+  position: absolute; z-index: 1; left: 0; right: 0;
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: clamp(.45rem, 1.1vw, .9rem);
+  border-radius: 22px;
+  background:
+    repeating-linear-gradient(178deg, rgba(150, 100, 55, .07) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(181deg, rgba(150, 100, 55, .05) 0 1px, transparent 1px 17px),
+    linear-gradient(180deg, #F2DFC4 0%, #E6C9A2 55%, #D8B486 100%);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, .55), inset 0 -6px 12px rgba(120, 72, 30, .18), var(--shadow-warm);
+  pointer-events: none;
+}
+.play__board > span {
+  font-family: var(--font-logo); font-weight: 700; font-size: clamp(1rem, 2vw, 1.7rem); line-height: 1;
+  color: #7A4A28; opacity: .75; text-shadow: 0 1px 0 rgba(255, 255, 255, .45);
+  display: inline-flex; align-items: baseline;
+}
+.play__slot, .play__shadow { position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none; }
+.play__slot { z-index: 2; background: radial-gradient(closest-side, rgba(96, 58, 26, .34), rgba(96, 58, 26, .12) 70%, rgba(96, 58, 26, 0)); }
+.play__shadow { z-index: 3; opacity: 0; background: radial-gradient(closest-side, rgba(96, 56, 22, .5), rgba(96, 56, 22, 0)); will-change: transform; }
+
+/* A figure: the square image frame. Only the round middle reacts, not the transparent corners. */
+.piece {
+  position: absolute; left: 0; top: 0; margin: 0; padding: 0; border: 0; background: none;
+  pointer-events: none;                   /* no will-change here: it would freeze the image sharpness at an old size */
+}
+.piece__hit {
+  position: absolute; inset: 7%; border-radius: 46%;
+  pointer-events: auto; cursor: grab; touch-action: none;
+}
+.piece .moodi { pointer-events: none; filter: drop-shadow(0 7px 6px rgba(120, 66, 24, .2)); }
+.piece.is-held .moodi { filter: drop-shadow(0 20px 16px rgba(120, 66, 24, .26)); }
+.piece.is-pressed .piece__hit, .play__area.is-dragging .piece__hit { cursor: grabbing; }
+.piece:focus-visible { outline: none; }
+.piece:focus-visible .piece__hit { outline: 3px solid var(--orange-btn); outline-offset: 2px; }
+.piece.is-selected .moodi { filter: drop-shadow(0 0 2px var(--orange-btn)) drop-shadow(0 0 2px var(--orange-btn)) drop-shadow(0 12px 10px rgba(120, 66, 24, .25)); }
+
+.play__foot { display: flex; justify-content: center; min-height: 44px; margin-top: clamp(0rem, 1vh, 1rem); grid-row: 4; }
+.play__reset {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 1rem;
+  border: 0; border-radius: 10px; background: none; cursor: pointer;
+  font-size: var(--t-sm); font-weight: 650; color: var(--ink-soft);
+  opacity: 0; visibility: hidden;
+  transition: opacity .35s ease, visibility 0s linear .35s, color .2s ease, background-color .2s ease;
+}
+.play__reset.is-on { opacity: 1; visibility: visible; transition-delay: 0s; }
+.play__reset:hover { color: var(--ink); background: rgba(59, 35, 20, .06); }
+.play__reset svg { width: 1.1rem; height: 1.1rem; }
+
+.play__help, .play__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 700px) {
+  .play__area {
+    margin: 0 calc(8px - var(--gutter));   /* same edges as the shelves on the homepage */
+  }
+  .play__board { border-radius: 18px; padding-bottom: .4rem; }
+  .play__question { font-size: 1.0625rem; min-height: 2.7em; }
+}

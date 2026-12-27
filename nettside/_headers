@@ -1,0 +1,4 @@
+# Gjelder bare forhåndsvisningen hos Cloudflare: skal ikke dukke opp i søk.
+# Filen lastes ikke opp til moodis.no.
+/*
+  X-Robots-Tag: noindex

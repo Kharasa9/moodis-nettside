@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utforsk Moodis</title>
+  <meta name="description" content="Slik fungerer Moodis: velg en Moodi, vis følelsen og utforsk den sammen.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Moodis">
+  <meta property="og:locale" content="nb_NO">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:title" content="Utforsk Moodis">
+  <meta property="og:description" content="Slik fungerer Moodis: velg en Moodi, vis følelsen og utforsk den sammen.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Utforsk Moodis">
+  <meta name="twitter:description" content="Slik fungerer Moodis: velg en Moodi, vis følelsen og utforsk den sammen.">
+  <meta name="theme-color" content="#FBF5EF">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Quicksand:wght@700&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="logo.png">
+  <link rel="stylesheet" href="styles.css?v=69">
+  <link rel="stylesheet" href="lekeplass.css?v=8">
+</head>
+<body data-page="how">
+
+<a class="skip" href="#main" data-i18n="skip">Hopp til innholdet</a>
+
+<!-- ============ Header ============ -->
+<header class="site-header">
+  <a class="logo" href="index.html" aria-label="Moodis – til forsiden" data-i18n-attr="aria-label:homeLabel">
+    <span class="logo__img" aria-hidden="true"></span>
+  </a>
+
+  <nav class="nav" aria-label="Hovedmeny" data-i18n-attr="aria-label:navLabel">
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-list">
+      <span class="nav__toggle-bars" aria-hidden="true"></span>
+      <span class="nav__toggle-text" data-i18n="menu">Meny</span>
+    </button>
+    <div class="nav__panel" id="nav-list">
+      <ul class="nav__links">
+        <li><a href="index.html#figurene">Moodis</a></li>
+        <li><a href="fungerer.html" aria-current="page" data-i18n="navHow">Utforsk Moodis</a></li>
+        <li><a href="index.html#om-oss" data-i18n="navAbout">Om oss</a></li>
+      </ul>
+      <div class="nav__lang" role="group" aria-label="Språk / Language">
+        <button type="button" data-lang="no" aria-pressed="true" lang="no">NO</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+    </div>
+  </nav>
+  <a class="btn btn--contact" href="index.html#kontakt" data-i18n="navContact">Kontakt oss</a>
+</header>
+
+<main id="main">
+
+  <!-- ============ How it works ============ -->
+  <section class="section how how--page" id="slik-fungerer" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section__head">
+        <h1 id="how-title" data-i18n="howTitle">Utforsk Moodis</h1>
+        <p class="section__tagline" data-i18n="howTagline">Velg. Hold. Utforsk.</p>
+        <p data-i18n="howIntro">Moodis gjør følelser synlige og håndgripelige. Gjennom farger, former og ansiktsuttrykk inviterer figurene til å identifisere, uttrykke og utforske følelser – alene eller sammen med andre.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <div class="step__art step__art--row" aria-hidden="true">
+            <span class="step__fig is-dim moodi" data-moodi="lunis"><img src="lunis.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span>
+            <span class="step__fig is-dim moodi" data-moodi="solstrale"><img src="solstrale.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span>
+            <span class="step__fig is-lift moodi" data-moodi="drape"><img src="drape.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span>
+            <span class="step__fig is-dim moodi" data-moodi="fres"><img src="fres.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span>
+            <span class="step__fig is-dim moodi" data-moodi="knugg"><img src="knugg.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span>
+          </div>
+          <h3 data-i18n="s1t">Velg en Moodi</h3>
+          <p class="step__lead" data-i18n="s1l">Hvilken følelse kjenner du på?</p>
+          <p data-i18n="s1p">Finn en Moodi som passer til hvordan du har det akkurat nå. Du kan velge én eller flere figurer, og bruke ulike størrelser for å vise hvor sterk følelsen er.</p>
+        </li>
+        <li class="step">
+          <div class="step__art" aria-hidden="true">
+            <div class="step__mini-stand"><span class="moodi" data-moodi="drape"><img src="drape.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span></div>
+          </div>
+          <h3 data-i18n="s2t">Hold Moodien</h3>
+          <p class="step__lead" data-i18n="s2l">Kjenn på formen.</p>
+          <p data-i18n="s2p">Hold Moodien i hånden, kjenn på formen eller plasser den foran deg. Slik kan du vise hvordan du har det, uten at du nødvendigvis trenger å sette ord på følelsen.</p>
+        </li>
+        <li class="step">
+          <div class="step__art" aria-hidden="true">
+            <span class="step__fig moodi" data-moodi="drape"><img src="drape.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span>
+            <span class="step__bubble">?</span>
+          </div>
+          <h3 data-i18n="s3t">Utforsk sammen</h3>
+          <p class="step__lead" data-i18n="s3l">Gi rom for samtalen.</p>
+          <p data-i18n="s3p">Bruk Moodien som utgangspunkt for å utforske følelsen sammen. Hva kjenner du? Hva har skjedd? Hva trenger du?</p>
+        </li>
+      </ol>
+
+      <!-- Interactive playground: styles in lekeplass.css, behaviour and both languages in lekeplass.js.
+           Hidden until the script runs, since it cannot be used without it. -->
+      <div class="play" hidden>
+        <h2 class="play__title">Prøv selv</h2>
+        <p class="play__guide">Dra Moodisene oppå hverandre og utforsk hvordan ulike følelser kan henge sammen.</p>
+        <p class="play__question" aria-live="polite"></p>
+        <div class="play__area" role="group" aria-label="Interaktiv lekeplass med åtte magnetiske Moodis">
+          <button class="piece" type="button" aria-label="Lunis" aria-pressed="false" aria-describedby="play-help"><span class="moodi" data-moodi="lunis"><img src="lunis.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span><span class="piece__hit"></span></button>
+          <button class="piece" type="button" aria-label="Solstråle" aria-pressed="false" aria-describedby="play-help"><span class="moodi" data-moodi="solstrale"><img src="solstrale.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span><span class="piece__hit"></span></button>
+          <button class="piece" type="button" aria-label="Snusle" aria-pressed="false" aria-describedby="play-help"><span class="moodi" data-moodi="snusle"><img src="snusle.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span><span class="piece__hit"></span></button>
+          <button class="piece" type="button" aria-label="Slafs" aria-pressed="false" aria-describedby="play-help"><span class="moodi" data-moodi="slafs"><img src="slafs.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span><span class="piece__hit"></span></button>
+          <button class="piece" type="button" aria-label="Dråpe" aria-pressed="false" aria-describedby="play-help"><span class="moodi" data-moodi="drape"><img src="drape.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span><span class="piece__hit"></span></button>
+          <button class="piece" type="button" aria-label="Skjelvis" aria-pressed="false" aria-describedby="play-help"><span class="moodi" data-moodi="skjelvis"><img src="skjelvis.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span><span class="piece__hit"></span></button>
+          <button class="piece" type="button" aria-label="Fres" aria-pressed="false" aria-describedby="play-help"><span class="moodi" data-moodi="fres"><img src="fres.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span><span class="piece__hit"></span></button>
+          <button class="piece" type="button" aria-label="Knugg" aria-pressed="false" aria-describedby="play-help"><span class="moodi" data-moodi="knugg"><img src="knugg.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span><span class="piece__hit"></span></button>
+          <div class="play__board" aria-hidden="true"></div>
+          <div class="play__board" aria-hidden="true"><span>mo<span class="logo__u"></span>dis</span></div>
+        </div>
+        <p class="play__help" id="play-help"></p>
+        <p class="play__status" role="status"></p>
+        <div class="play__foot">
+          <button class="play__reset" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 4.5v5h5M5 9.5A8 8 0 1 1 4 13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Start på nytt</span></button>
+        </div>
+      </div>
+      <p class="how__closing" data-i18n="howClosing">Ta deg tid, vær nysgjerrig og la samtalen utvikle seg i eget tempo.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <a class="site-footer__logo" href="index.html" aria-label="Moodis – til forsiden" data-i18n-attr="aria-label:homeLabel">
+          <span class="logo__img" aria-hidden="true"></span>
+        </a>
+        <p class="site-footer__org"><span data-i18n="ftOrg">Org.nr.</span> 938&nbsp;217&nbsp;327</p>
+      </div>
+
+      <nav class="site-footer__col" aria-labelledby="ft-nav-title">
+        <h2 class="site-footer__title" id="ft-nav-title" data-i18n="ftNavTitle">Snarveier</h2>
+        <ul class="site-footer__links">
+          <li><a href="index.html#om-oss" data-i18n="ftAbout">Om Moodis</a></li>
+          <li><a href="fungerer.html" aria-current="page" data-i18n="ftHow">Utforsk Moodis</a></li>
+          <li><a href="index.html#faq" data-i18n="ftFaq">Spørsmål og svar</a></li>
+          <li><a href="index.html#kontakt" data-i18n="ftContact">Kontakt oss</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__title" data-i18n="ftContactTitle">Kontakt</h2>
+        <p><a class="site-footer__mail" href="mailto:kontaktmoodis@gmail.com">kontaktmoodis@gmail.com</a></p>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p data-i18n="ftCopy">© 2026 Moodis. Alle rettigheter reservert.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js?v=55"></script>
+<script src="lekeplass.js?v=9"></script>
+</body>
+</html>

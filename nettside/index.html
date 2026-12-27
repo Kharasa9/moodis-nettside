@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moodis – Når følelser tar form</title>
+  <meta name="description" content="Moodis er et taktilt og visuelt samtaleverktøy utviklet for å hjelpe barn, unge og voksne med å identifisere, uttrykke og utforske følelser.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Moodis">
+  <meta property="og:locale" content="nb_NO">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:title" content="Moodis – Når følelser tar form">
+  <meta property="og:description" content="Moodis er et taktilt og visuelt samtaleverktøy utviklet for å hjelpe barn, unge og voksne med å identifisere, uttrykke og utforske følelser.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Moodis – Når følelser tar form">
+  <meta name="twitter:description" content="Moodis er et taktilt og visuelt samtaleverktøy utviklet for å hjelpe barn, unge og voksne med å identifisere, uttrykke og utforske følelser.">
+  <meta name="theme-color" content="#FBF5EF">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@700&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="logo.png">
+  <link rel="stylesheet" href="styles.css?v=69">
+  <script>
+    /* Homepage loading sequence: decided before the first paint.
+       Plays every time the homepage is opened or reloaded; skipped only for links
+       straight to a section further down (e.g. #kontakt) and for reduced motion. */
+    (function () {
+      var d = document.documentElement;
+      try {
+        var deepLink = location.hash.length > 1 && location.hash !== "#top";
+        if (deepLink || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          d.classList.add("intro-seen");
+        } else {
+          d.classList.add("intro");
+          if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+        }
+      } catch (e) { d.classList.add("intro-seen"); }
+    })();
+  </script>
+</head>
+<body data-page="home">
+
+<a class="skip" href="#main" data-i18n="skip">Hopp til innholdet</a>
+
+<!-- ============ Loading sequence (first homepage visit per session) ============
+     The Moodis shown here are the real hero figures, moved here by script.js. -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__track"><div class="loader__fill"></div></div>
+  <div class="loader__count">0</div>
+  <div class="loader__hint" data-i18n="gameHint">Trykk to ganger for å spille</div>
+</div>
+
+<!-- ============ Header ============ -->
+<header class="site-header">
+  <a class="logo" href="#top" aria-label="Moodis – til toppen" data-i18n-attr="aria-label:ftLogoLabel">
+    <span class="logo__img" aria-hidden="true"></span>
+  </a>
+
+  <nav class="nav" aria-label="Hovedmeny" data-i18n-attr="aria-label:navLabel">
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-list">
+      <span class="nav__toggle-bars" aria-hidden="true"></span>
+      <span class="nav__toggle-text" data-i18n="menu">Meny</span>
+    </button>
+    <div class="nav__panel" id="nav-list">
+      <ul class="nav__links">
+        <li><a href="#figurene">Moodis</a></li>
+        <li><a href="fungerer.html" data-i18n="navHow">Utforsk Moodis</a></li>
+        <li><a href="#om-oss" data-i18n="navAbout">Om oss</a></li>
+      </ul>
+      <div class="nav__lang" role="group" aria-label="Språk / Language">
+        <button type="button" data-lang="no" aria-pressed="true" lang="no">NO</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+    </div>
+  </nav>
+  <a class="btn btn--contact" href="#kontakt" data-i18n="navContact">Kontakt oss</a>
+</header>
+
+<main id="main">
+
+  <!-- ============ Hero ============ -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <!-- Background tint: follows the hovered / focused / tapped Moodi (script.js) -->
+    <div class="hero__tint" aria-hidden="true"></div>
+    <div class="hero__world">
+      <div class="hero__floor" aria-hidden="true"></div>
+      <!-- The eight Moodis, left to right in their fixed order, staggered across the upper and
+           middle hero (four high, four low); on phones four across in two staggered rows.
+           --cx/--y = centre & top on desktop, --cxm/--ymv on phones (--ymv in vw, from the top
+           of the figure block); --tint = background shade on hover.
+           The images are equally tall inside the same square frame, so no size correction is needed. -->
+      <button class="fig d3" type="button" data-char="lunis" aria-label="Lunis" style="--cx:8.5%;--y:18%;--r:-4deg;--i:0;--cxm:13.5%;--ymv:3vw;--tint:#EADFD3"><span class="fig__in"><span class="fig__bob" style="--dur:7.4s"><span class="moodi" data-moodi="lunis"><img src="lunis.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span></span></span></button>
+      <button class="fig d3" type="button" data-char="solstrale" aria-label="Solstråle" style="--cx:20.5%;--y:44%;--r:3deg;--i:1;--cxm:38%;--ymv:0vw;--tint:#FFF0B8"><span class="fig__in"><span class="fig__bob" style="--dur:6.8s"><span class="moodi" data-moodi="solstrale"><img src="solstrale.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span></span></span></button>
+      <button class="fig d3" type="button" data-char="snusle" aria-label="Snusle" style="--cx:32.5%;--y:15.5%;--r:-3deg;--i:2;--cxm:62%;--ymv:4vw;--tint:#FFE1C6"><span class="fig__in"><span class="fig__bob" style="--dur:7.6s"><span class="moodi" data-moodi="snusle"><img src="snusle.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span></span></span></button>
+      <button class="fig d3" type="button" data-char="slafs" aria-label="Slafs" style="--cx:44%;--y:42%;--r:3deg;--i:3;--cxm:86.5%;--ymv:1vw;--tint:#DDF2CF"><span class="fig__in"><span class="fig__bob" style="--dur:6.3s"><span class="moodi" data-moodi="slafs"><img src="slafs.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span></span></span></button>
+      <button class="fig d3" type="button" data-char="drape" aria-label="Dråpe" style="--cx:56%;--y:16.5%;--r:-3deg;--i:4;--cxm:13.5%;--ymv:31vw;--tint:#DAE7FF"><span class="fig__in"><span class="fig__bob" style="--dur:7.2s"><span class="moodi" data-moodi="drape"><img src="drape.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span></span></span></button>
+      <button class="fig d3" type="button" data-char="skjelvis" aria-label="Skjelvis" style="--cx:67.5%;--y:43%;--r:4deg;--i:5;--cxm:38%;--ymv:28vw;--tint:#EBDDF8"><span class="fig__in"><span class="fig__bob" style="--dur:8s"><span class="moodi" data-moodi="skjelvis"><img src="skjelvis.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span></span></span></button>
+      <button class="fig d3" type="button" data-char="fres" aria-label="Fres" style="--cx:79.5%;--y:15.5%;--r:-3deg;--i:6;--cxm:62%;--ymv:32vw;--tint:#FFDCD5"><span class="fig__in"><span class="fig__bob" style="--dur:6.6s"><span class="moodi" data-moodi="fres"><img src="fres.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span></span></span></button>
+      <button class="fig d3" type="button" data-char="knugg" aria-label="Knugg" style="--cx:91.5%;--y:44%;--r:3deg;--i:7;--cxm:86.5%;--ymv:29vw;--tint:#DADDE2"><span class="fig__in"><span class="fig__bob" style="--dur:7.8s"><span class="moodi" data-moodi="knugg"><img src="knugg.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span></span></span></button>
+    </div>
+
+    <div class="hero__text">
+      <h1 class="hero__title" id="hero-title" data-i18n="heroTitle">Når følelser tar form</h1>
+      <p class="hero__lede" data-i18n="heroLede">Moodis er et taktilt samtaleverktøy som hjelper med å identifisere, uttrykke og utforske følelser.</p>
+    </div>
+  </section>
+
+  <!-- ============ Meet the characters ============ -->
+  <section class="section screen chars" id="figurene" aria-labelledby="chars-title">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="chars-title" data-i18n="charsTitle">Møt Moodis</h2>
+        <p data-i18n="charsIntro2">Moodis består av åtte magnetiske figurer med ulike former, farger og ansiktsuttrykk, samlet i en base. Velg én eller flere Moodis og utforsk hvilke følelser de vekker&nbsp;hos&nbsp;deg.</p>
+      </div>
+
+      <p class="chars__hint"><span data-i18n="charsHint">Trykk på en Moodis for å bli bedre kjent</span><svg class="chars__hint-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+
+      <div class="stand-scroll">
+      <div class="stand" role="tablist" aria-label="Velg en Moodi" data-i18n-attr="aria-label:charsTablist">
+        <button class="stand__slot" type="button" role="tab" id="tab-lunis" aria-controls="panel-lunis" aria-selected="false" tabindex="-1" data-char="lunis" style="--c:#DAD4CD;--i:0"><span class="moodi" data-moodi="lunis"><img src="lunis.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span><span class="stand__name">Lunis</span></button>
+        <button class="stand__slot" type="button" role="tab" id="tab-solstrale" aria-controls="panel-solstrale" aria-selected="true" data-char="solstrale" style="--c:#FFD21F;--i:1"><span class="moodi" data-moodi="solstrale"><img src="solstrale.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span><span class="stand__name">Solstråle</span></button>
+        <button class="stand__slot" type="button" role="tab" id="tab-snusle" aria-controls="panel-snusle" aria-selected="false" tabindex="-1" data-char="snusle" style="--c:#FF7A12;--i:2"><span class="moodi" data-moodi="snusle"><img src="snusle.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span><span class="stand__name">Snusle</span></button>
+        <button class="stand__slot" type="button" role="tab" id="tab-slafs" aria-controls="panel-slafs" aria-selected="false" tabindex="-1" data-char="slafs" style="--c:#4DB521;--i:3"><span class="moodi" data-moodi="slafs"><img src="slafs.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span><span class="stand__name">Slafs</span></button>
+        <button class="stand__slot" type="button" role="tab" id="tab-drape" aria-controls="panel-drape" aria-selected="false" tabindex="-1" data-char="drape" style="--c:#1463E6;--i:4"><span class="moodi" data-moodi="drape"><img src="drape.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span><span class="stand__name">Dråpe</span></button>
+        <button class="stand__slot" type="button" role="tab" id="tab-skjelvis" aria-controls="panel-skjelvis" aria-selected="false" tabindex="-1" data-char="skjelvis" style="--c:#7B2CB8;--i:5"><span class="moodi" data-moodi="skjelvis"><img src="skjelvis.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span><span class="stand__name">Skjelvis</span></button>
+        <button class="stand__slot" type="button" role="tab" id="tab-fres" aria-controls="panel-fres" aria-selected="false" tabindex="-1" data-char="fres" style="--c:#EE1C1C;--i:6"><span class="moodi" data-moodi="fres"><img src="fres.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span><span class="stand__name">Fres</span></button>
+        <button class="stand__slot" type="button" role="tab" id="tab-knugg" aria-controls="panel-knugg" aria-selected="false" tabindex="-1" data-char="knugg" style="--c:#2B2B2E;--i:7"><span class="moodi" data-moodi="knugg"><img src="knugg.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span><span class="stand__name">Knugg</span></button>
+        <div class="stand__board" aria-hidden="true"><span>mo<span class="logo__u"></span>dis</span></div>
+      </div>
+      </div>
+
+      <!-- All panels share one grid cell, so the area is always as tall as the longest one
+           and switching never changes the section's height. script.js builds the others. -->
+      <div class="char-panels">
+        <div class="char-panel is-active" role="tabpanel" id="panel-solstrale" aria-labelledby="tab-solstrale" tabindex="0" style="--c:#FFD21F">
+          <div class="char-panel__fig" aria-hidden="true"><span class="moodi" data-moodi="solstrale"><img src="solstrale.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span></div>
+          <div class="char-panel__head">
+            <h3 class="char-panel__name">Solstråle</h3>
+          </div>
+          <div class="char-panel__desc">
+            <p class="char-panel__form"><strong class="char-panel__label">Min form:</strong> <span>Jeg har en rund og myk form, med glatte og avrundede kanter.</span></p>
+            <p class="char-panel__look"><strong class="char-panel__label">Mitt uttrykk:</strong> <span>Øynene mine er åpne, og munnen former et stort smil.</span></p>
+          </div>
+          <div class="char-panel__ask">
+            <h4 class="char-panel__qtitle">Utforsk meg:</h4>
+            <ul class="char-panel__qs">
+              <li>Hva synes du Solstråle uttrykker?</li>
+              <li>Hvilken følelse minner Solstråle deg om?</li>
+              <li>Når kunne du valgt Solstråle?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ About ============ -->
+  <section class="section screen about" id="om-oss" aria-labelledby="about-title">
+    <div class="wrap about__grid">
+      <!-- A small family of Moodis gathered on a wooden platform -->
+      <div class="about__art" aria-hidden="true">
+        <div class="about__platform"></div>
+        <span class="mg mg--lunis"><span class="moodi" data-moodi="lunis"><img src="lunis.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span></span>
+        <span class="mg mg--solstrale"><span class="moodi" data-moodi="solstrale"><img src="solstrale.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span></span>
+        <span class="mg mg--snusle"><span class="moodi" data-moodi="snusle"><img src="snusle.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span></span>
+        <span class="mg mg--slafs"><span class="moodi" data-moodi="slafs"><img src="slafs.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span></span>
+        <span class="mg mg--drape"><span class="moodi" data-moodi="drape"><img src="drape.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span></span>
+        <span class="mg mg--skjelvis"><span class="moodi" data-moodi="skjelvis"><img src="skjelvis.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span></span>
+        <span class="mg mg--fres"><span class="moodi" data-moodi="fres"><img src="fres.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span></span>
+        <span class="mg mg--knugg"><span class="moodi" data-moodi="knugg"><img src="knugg.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span></span>
+      </div>
+      <div class="about__body">
+        <h2 id="about-title" data-i18n="aboutTitle">Om Moodis</h2>
+        <p class="about__tagline" data-i18n="aboutTagline">Følelser blir lettere å snakke om når de får en form.</p>
+        <p data-i18n="about1">Moodis er utviklet av Mostafa Al&#8209;Kharasani, spesialsykepleier og masterstudent i psykososial helse ved Universitetet i Agder.</p>
+        <p data-i18n="about2">Moodis er et taktilt og visuelt samtaleverktøy utviklet for å hjelpe barn, unge og voksne med å identifisere, uttrykke og utforske følelser.</p>
+        <p data-i18n="about3">Når det er lettere å vise enn å forklare, kan en liten figur bli starten på en viktig samtale.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section screen faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq__grid">
+      <h2 id="faq-title" data-i18n="faqTitle">Spørsmål og svar</h2>
+      <!-- Curious Moodis looking up at the questions -->
+      <div class="faq__art" aria-hidden="true">
+        <span class="fq fq--lunis"><i class="fq__q">?</i><span class="moodi" data-moodi="lunis"><img src="lunis.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span></span>
+        <span class="fq fq--solstrale"><i class="fq__q">?</i><span class="moodi" data-moodi="solstrale"><img src="solstrale.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span></span>
+        <span class="fq fq--snusle"><i class="fq__q">?</i><span class="moodi" data-moodi="snusle"><img src="snusle.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span></span>
+        <span class="fq fq--drape"><i class="fq__q">?</i><span class="moodi" data-moodi="drape"><img src="drape.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span></span>
+        <span class="fq fq--skjelvis"><i class="fq__q">?</i><span class="moodi" data-moodi="skjelvis"><img src="skjelvis.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span></span>
+        <span class="fq fq--knugg"><i class="fq__q">?</i><span class="moodi" data-moodi="knugg"><img src="knugg.webp" width="1200" height="1200" alt="" decoding="async" draggable="false"></span></span>
+        <span class="fq__shadow"></span>
+      </div>
+      <div class="faq__list">
+        <details><summary data-i18n="q1">Hvem er Moodis laget for?</summary><div class="faq__answer" data-i18n="a1"><p>Moodis er for alle som synes det kan være vanskelig å sette ord på følelser eller fortelle hvordan de har det. Figurene gir en enkel, leken og konkret måte å uttrykke og utforske følelser på.</p><p>Moodis inneholder magneter som gjør det mulig å bygge, kombinere og flytte på dem. Det kan også oppleves behagelig å holde eller fikle med figurene under samtaler og refleksjon.</p></div></details>
+        <details><summary data-i18n="q2">Trenger vi opplæring for å bruke Moodis?</summary><p data-i18n="a2">Nei. Figurene forklarer seg selv. Helsetjenester og skoler får en kort veiledning med forslag til hvordan man kan bruke dem i samtaler.</p></details>
+        <details><summary data-i18n="q3">Hvorfor figurer og ikke en app eller kort?</summary><p data-i18n="a3">Å holde en figur og gi den til noen tar tid og gir kontroll. Det fungerer uten skjerm, uten lesing, og kan kjennes igjen med hendene.</p></details>
+        <details><summary data-i18n="q4">Hva betyr de ulike Moodiene?</summary><p data-i18n="a4">Hver Moodi har sitt eget navn, sin egen form og sitt eget uttrykk. Men hva de betyr, bestemmer du selv. Velg en Moodi, kjenn på formen og utforsk hvilke følelser den vekker hos deg.</p></details>
+        <details><summary data-i18n="q5">Kan man oppleve flere følelser samtidig?</summary><p data-i18n="a5">Ja! Vi kan kjenne på flere følelser samtidig. Med Moodis kan du kombinere ulike figurer og bruke forskjellige størrelser for å utforske følelsene og hvor sterke de er. Dette kan også bidra til å forstå hvordan ulike følelser henger sammen, og hva som kan ligge bak en følelsesreaksjon.</p></details>
+        <details><summary data-i18n="q6">Hvor kan jeg kjøpe Moodis?</summary><p data-i18n="a6">Moodis er fortsatt under utvikling og er foreløpig tilgjengelig i begrenset antall. Ønsker du å kjøpe Moodis eller vite mer? Ta gjerne kontakt med oss via <a href="#kontakt">kontaktskjemaet</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Contact ============ -->
+  <section class="section screen contact" id="kontakt" aria-labelledby="contact-title">
+    <div class="wrap contact__grid">
+      <div class="contact__intro">
+        <h2 id="contact-title" data-i18n="contactTitle">Kontakt oss</h2>
+        <p data-i18n="contactIntro">Har du spørsmål om Moodis? Skriv til oss, så svarer vi så snart vi kan.</p>
+        <!-- Contact address (also in script.js → CONTACT_EMAIL) -->
+        <p class="contact__mail"><span data-i18n="orEmail">Eller send e-post til</span> <a href="mailto:kontaktmoodis@gmail.com">kontaktmoodis@gmail.com</a></p>      </div>
+
+      <form class="form" id="contact-form" novalidate>
+        <div class="field">
+          <label for="f-name" data-i18n="fName">Navn</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+          <p class="field__error" id="e-name" hidden data-i18n="errName">Skriv inn navnet ditt.</p>
+        </div>
+        <div class="field">
+          <label for="f-email" data-i18n="fEmail">E-post</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+          <p class="field__error" id="e-email" hidden data-i18n="errEmail">Skriv inn en e-postadresse, for eksempel navn@eksempel.no.</p>
+        </div>
+        <div class="field field--wide">
+          <label for="f-org"><span data-i18n="fOrg">Arbeidssted eller skole</span> <span class="field__opt" data-i18n="optional">(valgfritt)</span></label>
+          <input id="f-org" name="org" type="text" autocomplete="organization">
+        </div>
+        <div class="field field--wide">
+          <label for="f-msg" data-i18n="fMsg">Melding</label>
+          <textarea id="f-msg" name="message" rows="5" required></textarea>
+          <p class="field__error" id="e-msg" hidden data-i18n="errMsg">Skriv en kort melding.</p>
+        </div>
+        <div class="form__foot">
+          <button class="btn btn--contact btn--lg" type="submit" data-i18n="send">Send melding</button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <a class="site-footer__logo" href="#top" aria-label="Moodis – til toppen" data-i18n-attr="aria-label:ftLogoLabel">
+          <span class="logo__img" aria-hidden="true"></span>
+        </a>
+        <p class="site-footer__org"><span data-i18n="ftOrg">Org.nr.</span> 938&nbsp;217&nbsp;327</p>
+      </div>
+
+      <nav class="site-footer__col" aria-labelledby="ft-nav-title">
+        <h2 class="site-footer__title" id="ft-nav-title" data-i18n="ftNavTitle">Snarveier</h2>
+        <ul class="site-footer__links">
+          <li><a href="#om-oss" data-i18n="ftAbout">Om Moodis</a></li>
+          <li><a href="fungerer.html" data-i18n="ftHow">Utforsk Moodis</a></li>
+          <li><a href="#faq" data-i18n="ftFaq">Spørsmål og svar</a></li>
+          <li><a href="#kontakt" data-i18n="ftContact">Kontakt oss</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__title" data-i18n="ftContactTitle">Kontakt</h2>
+        <p><a class="site-footer__mail" href="mailto:kontaktmoodis@gmail.com">kontaktmoodis@gmail.com</a></p>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p data-i18n="ftCopy">© 2026 Moodis. Alle rettigheter reservert.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="moodis-spill.js?v=1"></script>
+<script src="script.js?v=55"></script>
+</body>
+</html>
