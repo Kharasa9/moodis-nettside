@@ -1,0 +1,80 @@
+name: Publiser til moodis.no
+
+# Starter når en endring er tatt inn i hovedversjonen (main), eller for hånd.
+# Selve publiseringen venter til den er godkjent i miljøet «moodis-no».
+on:
+  push:
+    branches: [main]
+    paths: ["nettside/**"]
+  workflow_dispatch:
+    inputs:
+      gjenopprett:
+        description: "Gjenopprett en tidligere versjon, f.eks. publisert-2026-12-27-1430. La stå tom for å publisere nyeste."
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publisering
+  cancel-in-progress: false
+
+jobs:
+  kontroll:
+    name: Kontroller nettsiden
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: node verktoy/sjekk.mjs nettside
+
+  publiser:
+    name: Godkjenn og publiser
+    needs: kontroll
+    # Bare hovedversjonen kan publiseres
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: moodis-no
+      url: https://moodis.no
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Finn versjonen som skal gjenopprettes
+        if: inputs.gjenopprett != ''
+        env:
+          VERSJON: ${{ inputs.gjenopprett }}
+        run: |
+          if ! [[ "$VERSJON" =~ ^publisert-[0-9]{4}-[0-9]{2}-[0-9]{2}-[0-9]{4,6}$ ]]; then
+            echo "Ugyldig versjonsnavn. Bruk et navn som publisert-2026-12-27-143000."; exit 1
+          fi
+          git fetch --depth 1 origin "refs/tags/$VERSJON:refs/tags/$VERSJON"
+          rm -rf nettside
+          git archive "$VERSJON" nettside | tar -x
+          node verktoy/sjekk.mjs nettside
+
+      - name: Last opp og kontroller
+        env:
+          FTP_SERVER: loke.domene.no
+          FTP_BRUKER: ${{ secrets.FTP_BRUKER }}
+          FTP_PASSORD: ${{ secrets.FTP_PASSORD }}
+          NETTADRESSE: https://moodis.no
+        run: node verktoy/publiser.mjs nettside
+
+  gjenopprettingspunkt:
+    name: Lagre gjenopprettingspunkt
+    needs: publiser
+    if: inputs.gjenopprett == '' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          navn="publisert-$(TZ=Europe/Oslo date +%Y-%m-%d-%H%M%S)"
+          git tag "$navn"
+          git push origin "$navn"
+          echo "Lagret som **$navn**" >> "$GITHUB_STEP_SUMMARY"
